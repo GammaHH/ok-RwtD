@@ -113,8 +113,18 @@ Offline packages include a local runtime; **updates, Discord, and other connecte
 - [亡途迷宮活動V1.4.1](https://raw.githubusercontent.com/GammaHH/ok-RwtD/main/assets/rwtd/scheduler/canvases/Canvas_9ac946b9d0ff4008b4e429dfea321837.json)
 - [亡途牢獄活動V1.1.8](https://raw.githubusercontent.com/GammaHH/ok-RwtD/main/assets/rwtd/scheduler/canvases/Canvas_5308107fb0c94db781d9ccfd82ae5f99.json)
 - [亡途常夜之國V1.2.1](https://raw.githubusercontent.com/GammaHH/ok-RwtD/main/assets/rwtd/scheduler/canvases/Canvas_b334b301300e4678915fbf89a1d78ef7.json)
+- [Maze Meal / 亡途迷宮飯V1.1](https://raw.githubusercontent.com/GammaHH/ok-RwtD/main/assets/rwtd/scheduler/canvases/Canvas_ed80e16b797b40f7b1701771b0809809.json)
+- [Snowridge / 亡途雪嶺孤城V1.2](https://raw.githubusercontent.com/GammaHH/ok-RwtD/main/assets/rwtd/scheduler/canvases/Canvas_767266e5407e49799db3a3144d46a882.json)
 
 These are the current public templates. Save a JSON file, select or create a Canvas in the Dashboard, import it as a Canvas draft, and review its module references before saving.
+
+### Missing activity templates after updating to v1.2.2
+
+v1.2.2 includes Maze Meal and Snowridge. However, updates do not merge new Canvas presets into an existing persistent user catalog. This also affects a new PC if an older version was started before updating.
+
+Reinstallation is not required. Do not delete `%LOCALAPPDATA%\RwtDUserData`. Stop FARM, back up or export your settings, download the Canvas JSON files above, and import them as Canvas drafts. Review their module references before saving.
+
+The activity-specific user modules are [Maze Meal event4](https://raw.githubusercontent.com/GammaHH/ok-RwtD/main/assets/rwtd/modules/user/event4.json) and [Snowridge event5](https://raw.githubusercontent.com/GammaHH/ok-RwtD/main/assets/rwtd/modules/user/event5.json). Import missing modules first. Back up and compare any customized module with the same ID before replacing it. These Canvases also reference shared modules; confirm all references are available before use.
 
 ## Local Data and Updates
 

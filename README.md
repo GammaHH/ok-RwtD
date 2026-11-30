@@ -125,6 +125,8 @@ _✨ Rogue with the Dead 視覺化自動化工具｜讓每一步決策都由你�
 - [亡途迷宮活動V1.4.1](https://raw.githubusercontent.com/GammaHH/ok-RwtD/main/assets/rwtd/scheduler/canvases/Canvas_9ac946b9d0ff4008b4e429dfea321837.json)
 - [亡途牢獄活動V1.1.8](https://raw.githubusercontent.com/GammaHH/ok-RwtD/main/assets/rwtd/scheduler/canvases/Canvas_5308107fb0c94db781d9ccfd82ae5f99.json)
 - [亡途常夜之國V1.2.1](https://raw.githubusercontent.com/GammaHH/ok-RwtD/main/assets/rwtd/scheduler/canvases/Canvas_b334b301300e4678915fbf89a1d78ef7.json)
+- [亡途迷宮飯V1.1](https://raw.githubusercontent.com/GammaHH/ok-RwtD/main/assets/rwtd/scheduler/canvases/Canvas_ed80e16b797b40f7b1701771b0809809.json)
+- [亡途雪嶺孤城V1.2](https://raw.githubusercontent.com/GammaHH/ok-RwtD/main/assets/rwtd/scheduler/canvases/Canvas_767266e5407e49799db3a3144d46a882.json)
 
 以上是公開更新庫目前的範本。請儲存連結的 JSON，在 Dashboard 建立或選取 Canvas，使用「匯入 Canvas 草稿」載入，檢查引用的模組後儲存。
 
@@ -134,6 +136,14 @@ _✨ Rogue with the Dead 視覺化自動化工具｜讓每一步決策都由你�
 - [系統模組](https://github.com/GammaHH/ok-RwtD/tree/main/assets/rwtd/modules/system)：士兵強化、結算、商店領獎等範本。
 
 首次啟動會載入隨程式附帶的範本；持久資料建立後，更新保留本機編輯，新的範本需另外匯入。
+
+### 更新到 v1.2.2 後缺少新活動範本
+
+v1.2.2 已包含「亡途迷宮飯V1.1」「亡途雪嶺孤城V1.2」。若本機持久資料曾在較早版本建立，更新不會自動將新增 Canvas 合併進既有選單；在新電腦先啟動舊版再更新，也可能遇到這種情況。
+
+不用重新安裝，也不要刪除 `%LOCALAPPDATA%\RwtDUserData`。請停止 FARM，先備份或匯出自己的設定，再下載上方對應的 Canvas JSON，以「匯入 Canvas 草稿」載入並檢查模組引用後儲存。
+
+新活動另需對應的使用者模組：[迷宮飯 event4](https://raw.githubusercontent.com/GammaHH/ok-RwtD/main/assets/rwtd/modules/user/event4.json)、[雪嶺孤城 event5](https://raw.githubusercontent.com/GammaHH/ok-RwtD/main/assets/rwtd/modules/user/event5.json)。若缺少這些模組，請先匯入模組；已有相同 ID 的自訂模組時，先備份並比較差異，避免覆蓋自己的修改。這些 Canvas 也引用其他共用模組，匯入前請一併確認引用完整。
 
 ## 本機資料與更新
 
