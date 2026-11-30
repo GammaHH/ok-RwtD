@@ -212,7 +212,11 @@
       ],
       "threshold": 0.7,
       "ocr_mode": "raw",
-      "ocr_conversion": {},
+      "ocr_conversion": {
+        "replacements": {
+          "S": "5"
+        }
+      },
       "ocr_output_type": "number",
       "ocr_trim": true,
       "ocr_region": "fixed"
@@ -266,7 +270,6 @@
     },
     {
       "id": "Node45",
-      "round_timing": "end",
       "kind": "notify",
       "name": "結束通知",
       "message": "一輪結束了",
@@ -274,7 +277,6 @@
     },
     {
       "id": "Node46",
-      "round_timing": "start",
       "kind": "notify",
       "name": "輪數開始",
       "message": "新的一輪開始了",
@@ -869,7 +871,12 @@
       "kind": "coco",
       "name": "遠征前：重生圖示",
       "feature": "reborn",
-      "roi": [0, 2166, 1080, 234],
+      "roi": [
+        0,
+        2166,
+        1080,
+        234
+      ],
       "match": "detected",
       "threshold": 0.8
     }

@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "active": "default",
+  "active": "Canvas_2c79ed548e63429194ce162529ba92ca",
   "entries": {
     "default": {
       "name": "亡途第一關V2.6.5"
     },
     "Canvas_2c79ed548e63429194ce162529ba92ca": {
-      "name": "亡途第三關V1.6.2"
+      "name": "亡途第三關V1.6.1_newest"
     },
     "Canvas_88e97997de90421fa51b14a6e9a657f2": {
       "name": "亡途第四關V1.6.9"

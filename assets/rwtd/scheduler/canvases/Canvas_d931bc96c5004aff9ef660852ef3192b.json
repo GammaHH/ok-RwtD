@@ -260,7 +260,6 @@
     },
     {
       "id": "Node45",
-      "round_timing": "end",
       "kind": "notify",
       "name": "結束通知",
       "message": "一輪結束了",
@@ -268,7 +267,6 @@
     },
     {
       "id": "Node46",
-      "round_timing": "start",
       "kind": "notify",
       "name": "輪數開始",
       "message": "新的一輪開始了",

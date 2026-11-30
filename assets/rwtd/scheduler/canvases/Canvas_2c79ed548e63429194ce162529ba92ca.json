@@ -252,7 +252,6 @@
     },
     {
       "id": "Node45",
-      "round_timing": "end",
       "kind": "notify",
       "name": "結束通知",
       "message": "一輪結束了",
@@ -260,7 +259,6 @@
     },
     {
       "id": "Node46",
-      "round_timing": "start",
       "kind": "notify",
       "name": "輪數開始",
       "message": "新的一輪開始了",
@@ -374,9 +372,8 @@
       "kind": "start",
       "name": "開始",
       "task_type": "TriggerTask",
-      "trigger_interval": 0,
-      "enabled": true,
-      "preempt_operations": false
+      "trigger_interval": 30,
+      "enabled": true
     },
     {
       "id": "Node57",
@@ -807,7 +804,12 @@
       "kind": "coco",
       "name": "遠征前：重生圖示",
       "feature": "reborn",
-      "roi": [0, 2166, 1080, 234],
+      "roi": [
+        0,
+        2166,
+        1080,
+        234
+      ],
       "match": "detected",
       "threshold": 0.8
     }
@@ -1350,8 +1352,8 @@
         "y": 2749.241719385158
       },
       "Node26": {
-        "x": 1974.5319921418286,
-        "y": 1661.8023381800572
+        "x": 1954.4257378533252,
+        "y": 1632.6482163296146
       },
       "Node27": {
         "x": 1956.95905649101,
@@ -1579,9 +1581,10 @@
       }
     },
     "viewport": {
-      "x": -570.775178515195,
-      "y": -1432.6669643230696,
-      "zoom": 0.9189945972714455
+      "x": -555.9021799838233,
+      "y": -1257.2011183824256,
+      "zoom": 0.8354496338831322
     }
-  }
+  },
+  "revision": "07879f6e85a227f81b6c2ed6c38bc3db9a6b8df1762587e868babd92b0854019"
 }
