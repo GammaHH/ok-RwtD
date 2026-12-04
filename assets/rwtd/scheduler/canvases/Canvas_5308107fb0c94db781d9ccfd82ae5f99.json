@@ -134,7 +134,8 @@
       },
       "task_type": "TriggerTask",
       "trigger_interval": 60,
-      "enabled": true
+      "enabled": true,
+      "preempt_operations": false
     },
     {
       "id": "Node24",
@@ -255,14 +256,16 @@
       "kind": "notify",
       "name": "結束通知",
       "message": "活動一輪結束了",
-      "cooldown_seconds": 120
+      "cooldown_seconds": 120,
+      "round_timing": "end"
     },
     {
       "id": "Node46",
       "kind": "notify",
       "name": "輪數開始",
       "message": "活動一輪開始了",
-      "cooldown_seconds": 120
+      "cooldown_seconds": 120,
+      "round_timing": "start"
     },
     {
       "id": "Node47",
@@ -468,16 +471,21 @@
         "operator": "and",
         "conditions": [
           {
-            "kind": "coco",
-            "feature": "reborn",
-            "roi": [0, 2166, 1080, 234],
-            "threshold": 0.8,
-            "match": "detected"
-          },
-          {
             "kind": "time",
             "mode": "ocr_cooldown",
             "variable": "ExpeditionTime"
+          },
+          {
+            "kind": "coco",
+            "feature": "reborn",
+            "threshold": 0.8,
+            "match": "detected",
+            "roi": [
+              0,
+              2185,
+              1080,
+              215
+            ]
           }
         ]
       },
@@ -541,6 +549,7 @@
       "id": "Node19",
       "kind": "module",
       "name": "執行模組",
+      "unknown_no_retry": true,
       "entry_guard": {
         "operator": "and",
         "conditions": [
@@ -771,7 +780,8 @@
         "小兵",
         "遊俠",
         "術師",
-        "地精"
+        "地精",
+        "弩弓兵"
       ],
       "roi": [
         0,
@@ -824,6 +834,12 @@
           "features": [
             "char_Pygmy"
           ]
+        },
+        {
+          "value": "弩弓兵",
+          "features": [
+            "char_Crossbowman"
+          ]
         }
       ],
       "execution_scope": "to_end",
@@ -838,9 +854,49 @@
       "module": "signup"
     },
     {
-      "id": "Node82",
+      "id": "Node83",
+      "kind": "coco",
+      "name": "COCO 檢查",
+      "suppress_failure_notification": true,
+      "unknown_no_retry": true,
+      "feature": "buy_max",
+      "match": "detected",
+      "threshold": 0.8
+    },
+    {
+      "id": "Node84",
+      "kind": "module",
+      "name": "執行模組",
+      "repeat_runs": 3,
+      "entry_guard": {
+        "operator": "and",
+        "conditions": [
+          {
+            "kind": "coco",
+            "feature": "signup",
+            "threshold": 0.8,
+            "match": "disappeared"
+          }
+        ]
+      },
+      "module": "signup_debug"
+    },
+    {
+      "id": "Node85",
+      "kind": "module",
+      "name": "執行模組",
+      "module": "expedition_cancel"
+    },
+    {
+      "id": "Node54",
+      "kind": "module",
+      "name": "執行模組",
+      "module": "debugkit"
+    },
+    {
+      "id": "Node60",
       "kind": "start",
-      "name": "開始",
+      "name": "每日簽到",
       "suppress_failure_notification": true,
       "unknown_no_retry": true,
       "entry_guard": {
@@ -883,50 +939,16 @@
           }
         ]
       },
+      "share_guard_time_by_name": true,
       "task_type": "TriggerTask",
       "trigger_interval": 3,
       "enabled": true,
       "preempt_operations": true
     },
     {
-      "id": "Node83",
-      "kind": "coco",
-      "name": "COCO 檢查",
-      "suppress_failure_notification": true,
-      "unknown_no_retry": true,
-      "feature": "buy_max",
-      "match": "detected",
-      "threshold": 0.8
-    },
-    {
-      "id": "Node84",
-      "kind": "module",
-      "name": "執行模組",
-      "repeat_runs": 3,
-      "entry_guard": {
-        "operator": "and",
-        "conditions": [
-          {
-            "kind": "coco",
-            "feature": "signup",
-            "threshold": 0.8,
-            "match": "disappeared"
-          }
-        ]
-      },
-      "module": "signup_debug"
-    },
-    {
-      "id": "Node85",
-      "kind": "module",
-      "name": "執行模組",
-      "module": "expedition_cancel"
-    },
-    {
-      "id": "Node54",
-      "kind": "module",
-      "name": "執行模組",
-      "module": "debugkit"
+      "id": "Node61",
+      "kind": "end",
+      "name": "結束"
     }
   ],
   "edges": [
@@ -1387,12 +1409,6 @@
       "target": "Node6"
     },
     {
-      "id": "E84",
-      "source": "Node82",
-      "port": "NEXT",
-      "target": "Node81"
-    },
-    {
       "id": "E85",
       "source": "Node81",
       "port": "NEXT",
@@ -1403,12 +1419,6 @@
       "source": "Node83",
       "port": "NO",
       "target": "Node84"
-    },
-    {
-      "id": "E88",
-      "source": "Node83",
-      "port": "YES",
-      "target": "Node73"
     },
     {
       "id": "E65",
@@ -1445,6 +1455,18 @@
       "source": "Node54",
       "port": "NEXT",
       "target": "Node81"
+    },
+    {
+      "id": "E64",
+      "source": "Node60",
+      "port": "NEXT",
+      "target": "Node81"
+    },
+    {
+      "id": "E66",
+      "source": "Node83",
+      "port": "YES",
+      "target": "Node61"
     }
   ],
   "settings": {
@@ -1794,13 +1816,9 @@
         "x": 987.1281622049007,
         "y": 1266.5406047325478
       },
-      "Node82": {
-        "x": 986.9549625258169,
-        "y": 1127.480677163931
-      },
       "Node83": {
-        "x": 1003.6563830574842,
-        "y": 1406.5455839989265
+        "x": 1000.3388803225434,
+        "y": 1405.4397071375638
       },
       "Node84": {
         "x": 1285.5603581162584,
@@ -1813,12 +1831,21 @@
       "Node54": {
         "x": 1288.243085779479,
         "y": 1389.1252445640307
+      },
+      "Node60": {
+        "x": 983.2263517302363,
+        "y": 1135.231257123409
+      },
+      "Node61": {
+        "x": 790.8085593920503,
+        "y": 1439.5169228958594
       }
     },
     "viewport": {
-      "x": -369.8081036198038,
-      "y": -873.248356037642,
-      "zoom": 0.8354496338831322
+      "x": 69.7140034076395,
+      "y": -383.41586618428084,
+      "zoom": 0.3221020000000006
     }
-  }
+  },
+  "revision": "3bc5b4a9982184b31e437d3017dd81d4683a038abc26a90468ba112d38d54943"
 }

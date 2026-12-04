@@ -134,7 +134,8 @@
       },
       "task_type": "TriggerTask",
       "trigger_interval": 60,
-      "enabled": true
+      "enabled": true,
+      "preempt_operations": false
     },
     {
       "id": "Node24",
@@ -255,14 +256,16 @@
       "kind": "notify",
       "name": "結束通知",
       "message": "活動一輪結束了",
-      "cooldown_seconds": 120
+      "cooldown_seconds": 120,
+      "round_timing": "end"
     },
     {
       "id": "Node46",
       "kind": "notify",
       "name": "輪數開始",
       "message": "活動一輪開始了",
-      "cooldown_seconds": 120
+      "cooldown_seconds": 120,
+      "round_timing": "start"
     },
     {
       "id": "Node47",
@@ -457,16 +460,21 @@
         "operator": "and",
         "conditions": [
           {
-            "kind": "coco",
-            "feature": "reborn",
-            "roi": [0, 2166, 1080, 234],
-            "threshold": 0.8,
-            "match": "detected"
-          },
-          {
             "kind": "time",
             "mode": "ocr_cooldown",
             "variable": "ExpeditionTime"
+          },
+          {
+            "kind": "coco",
+            "feature": "reborn",
+            "threshold": 0.8,
+            "match": "detected",
+            "roi": [
+              0,
+              2166,
+              1080,
+              234
+            ]
           }
         ]
       },
@@ -647,6 +655,7 @@
       "id": "Node79",
       "kind": "module",
       "name": "執行模組",
+      "unknown_no_retry": true,
       "entry_guard": {
         "operator": "and",
         "conditions": [
@@ -729,7 +738,8 @@
         "小兵",
         "遊俠",
         "術師",
-        "地精"
+        "地精",
+        "弩弓兵"
       ],
       "roi": [
         0,
@@ -782,6 +792,12 @@
           "features": [
             "char_Pygmy"
           ]
+        },
+        {
+          "value": "弩弓兵",
+          "features": [
+            "char_Crossbowman"
+          ]
         }
       ],
       "execution_scope": "to_end",
@@ -802,9 +818,43 @@
       "module": "signup"
     },
     {
+      "id": "Node60",
+      "kind": "coco",
+      "name": "COCO 檢查",
+      "suppress_failure_notification": true,
+      "unknown_no_retry": true,
+      "feature": "buy_max",
+      "match": "detected",
+      "threshold": 0.8
+    },
+    {
+      "id": "Node61",
+      "kind": "module",
+      "name": "執行模組",
+      "repeat_runs": 3,
+      "entry_guard": {
+        "operator": "and",
+        "conditions": [
+          {
+            "kind": "coco",
+            "feature": "signup",
+            "threshold": 0.8,
+            "match": "disappeared"
+          }
+        ]
+      },
+      "module": "signup_debug"
+    },
+    {
+      "id": "Node66",
+      "kind": "module",
+      "name": "執行模組",
+      "module": "debugkit"
+    },
+    {
       "id": "Node54",
       "kind": "start",
-      "name": "開始",
+      "name": "每日簽到",
       "suppress_failure_notification": true,
       "unknown_no_retry": true,
       "entry_guard": {
@@ -847,44 +897,16 @@
           }
         ]
       },
+      "share_guard_time_by_name": true,
       "task_type": "TriggerTask",
       "trigger_interval": 3,
       "enabled": true,
       "preempt_operations": true
     },
     {
-      "id": "Node60",
-      "kind": "coco",
-      "name": "COCO 檢查",
-      "suppress_failure_notification": true,
-      "unknown_no_retry": true,
-      "feature": "buy_max",
-      "match": "detected",
-      "threshold": 0.8
-    },
-    {
-      "id": "Node61",
-      "kind": "module",
-      "name": "執行模組",
-      "repeat_runs": 3,
-      "entry_guard": {
-        "operator": "and",
-        "conditions": [
-          {
-            "kind": "coco",
-            "feature": "signup",
-            "threshold": 0.8,
-            "match": "disappeared"
-          }
-        ]
-      },
-      "module": "signup_debug"
-    },
-    {
-      "id": "Node66",
-      "kind": "module",
-      "name": "執行模組",
-      "module": "debugkit"
+      "id": "Node80",
+      "kind": "end",
+      "name": "結束"
     }
   ],
   "edges": [
@@ -1351,12 +1373,6 @@
       "target": "Node55"
     },
     {
-      "id": "E63",
-      "source": "Node54",
-      "port": "NEXT",
-      "target": "Node19"
-    },
-    {
       "id": "E64",
       "source": "Node19",
       "port": "NEXT",
@@ -1381,10 +1397,16 @@
       "target": "Node19"
     },
     {
+      "id": "E63",
+      "source": "Node54",
+      "port": "NEXT",
+      "target": "Node19"
+    },
+    {
       "id": "E83",
       "source": "Node60",
       "port": "YES",
-      "target": "Node74"
+      "target": "Node80"
     }
   ],
   "settings": {
@@ -1467,8 +1489,8 @@
         "y": 2129.993437512042
       },
       "Node23": {
-        "x": 1443.1835960873054,
-        "y": 2616.6518657622432
+        "x": 1441.224532481074,
+        "y": 2614.692866868173
       },
       "Node24": {
         "x": 1424.2040450432241,
@@ -1730,10 +1752,6 @@
         "x": 1051.2808179899012,
         "y": 1247.4110632719546
       },
-      "Node54": {
-        "x": 1051.1076183108173,
-        "y": 1108.3511357033378
-      },
       "Node60": {
         "x": 1067.8090388424846,
         "y": 1387.4160425383334
@@ -1745,13 +1763,21 @@
       "Node66": {
         "x": 1352.3957415644795,
         "y": 1369.9957031034376
+      },
+      "Node54": {
+        "x": 1047.3039093980872,
+        "y": 1126.8876765025052
+      },
+      "Node80": {
+        "x": 834.749767722624,
+        "y": 1447.3836053059738
       }
     },
     "viewport": {
-      "x": -362.4294496055023,
-      "y": -688.2177188195728,
-      "zoom": 0.6904542428786227
+      "x": 344.8082915696864,
+      "y": -1078.2961949895746,
+      "zoom": 0.5187484920200021
     }
   },
-  "revision": "c32bb2a8c47e4500c010108ef0bb8ac2de014f4b84abdae0f965a80a581fce7e"
+  "revision": "f3933314ad949457eeed5ff6e3dab5793fed889f0eb51026270f3a24d35fc226"
 }
