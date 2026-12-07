@@ -6,7 +6,7 @@
     ],
     "last_edit_resolution": [
       1080,
-      2340
+      2400
     ],
     "corrections": [
       "old_phone_y_plus_50_v1"
@@ -15,7 +15,7 @@
   "schema_version": 1,
   "id": "expedition_again_easy",
   "name": "簡易再次遠征",
-  "version": 12,
+  "version": 13,
   "steps": [
     {
       "verification_policy": "manual",
@@ -105,8 +105,8 @@
       "delay_seconds": 0,
       "recognize_before": false,
       "allow_unconfirmed_target": true,
-      "x": 472,
-      "y": 1897,
+      "x": 462,
+      "y": 1330,
       "duration_ms": 50,
       "repeat_count": 1
     },
@@ -175,5 +175,6 @@
     448,
     1080,
     1770
-  ]
+  ],
+  "revision": "783baf3beca04d6ab49df9bb639670d1bf883320ee0a30854bbd4067e5849249"
 }

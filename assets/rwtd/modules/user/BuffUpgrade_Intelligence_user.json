@@ -59,5 +59,6 @@
     164
   ],
   "role": "BuffUpgrade",
-  "simulation_seconds": 1
+  "simulation_seconds": 1,
+  "revision": "fdf936fe0f60ba3543c385040dd8e057d29a660acb4aac80ca2a94ac93597cac"
 }

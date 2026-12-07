@@ -415,5 +415,6 @@
     }
   ],
   "role": "ArmyUpgrade",
-  "simulation_seconds": 1
+  "simulation_seconds": 1,
+  "revision": "83ad4ae8c7548dc52ec491f732928658bba6572645c3e2a9eed9f3057caa1e42"
 }

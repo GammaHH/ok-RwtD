@@ -112,5 +112,6 @@
     }
   ],
   "role": "StoreReward",
-  "simulation_seconds": 3
+  "simulation_seconds": 3,
+  "revision": "1a328276faaf806c5c696efc33266b8c55ea7a7266f13f004b87086073e0f61e"
 }

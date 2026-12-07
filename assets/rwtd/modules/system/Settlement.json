@@ -215,5 +215,6 @@
     1471
   ],
   "role": "Settlement",
-  "simulation_seconds": 1
+  "simulation_seconds": 1,
+  "revision": "2775f67ad89876e4862025cc96a0a6565b1c79dc9d5934f046b7cfd80708141f"
 }

@@ -1,8 +1,18 @@
 {
+  "coordinate_metadata": {
+    "stored_resolution": [
+      1080,
+      2400
+    ],
+    "last_edit_resolution": [
+      1080,
+      2340
+    ]
+  },
   "schema_version": 1,
   "id": "event2",
   "name": "冥界的牢獄刷取",
-  "version": 7,
+  "version": 9,
   "steps": [
     {
       "verification_policy": "manual",
@@ -80,23 +90,28 @@
       "threshold": 0.85,
       "post_wait_seconds": 0,
       "delay_seconds": 0,
-      "recognize_before": true,
-      "allow_unconfirmed_target": false,
+      "recognize_before": false,
+      "allow_unconfirmed_target": true,
       "duration_ms": 50,
       "repeat_count": 1,
-      "features": [
-        "event1",
-        "adjoin"
-      ],
-      "target_policy": "all_top_to_bottom",
-      "color_mode": "either",
-      "color_rgb": [
-        251,
-        191,
-        43
-      ],
-      "color_tolerance": 20,
-      "color_min_pixels": 9
+      "x": 540,
+      "y": 1718
+    },
+    {
+      "verification_policy": "manual",
+      "retry_policy": "never",
+      "timeout_seconds": 5,
+      "name": "LongPressTest",
+      "step_id": "6",
+      "threshold": 0.9,
+      "post_wait_seconds": 0,
+      "delay_seconds": 0,
+      "recognize_before": false,
+      "allow_unconfirmed_target": true,
+      "x": 667,
+      "y": 1375,
+      "duration_ms": 50,
+      "repeat_count": 1
     }
   ],
   "global_roi": [
@@ -105,5 +120,5 @@
     454,
     186
   ],
-  "revision": "f5f285a680fa428b1e1b551c2decf87de8e1ed21843169169cde11db04cb703c"
+  "revision": "a360b66e774f3c6da3379bdf9b9868b9958e84945b8c1c84808af1757b662d1f"
 }

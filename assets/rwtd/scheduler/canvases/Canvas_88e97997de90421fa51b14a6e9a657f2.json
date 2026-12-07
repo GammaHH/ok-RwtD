@@ -92,7 +92,7 @@
       "kind": "start",
       "name": "廣告",
       "entry_guard": {
-        "operator": "and",
+        "operator": "or",
         "conditions": [
           {
             "kind": "time",
@@ -104,11 +104,23 @@
             "feature": "reward",
             "threshold": 0.9,
             "match": "detected"
+          },
+          {
+            "kind": "coco",
+            "feature": "reward_raw",
+            "threshold": 0.8,
+            "match": "detected",
+            "roi": [
+              848,
+              2215,
+              89,
+              79
+            ]
           }
         ]
       },
       "task_type": "TriggerTask",
-      "trigger_interval": 60,
+      "trigger_interval": 10,
       "enabled": true,
       "preempt_operations": false
     },
@@ -1495,10 +1507,10 @@
       }
     },
     "viewport": {
-      "x": -211.71291883217737,
-      "y": -1118.705891645173,
+      "x": -593.275327279443,
+      "y": -1272.9938249947825,
       "zoom": 0.6904542428786237
     }
   },
-  "revision": "1c4b7306c445a8fe6e4c069bf5cb40a5d33adcc6d5814e57b886122435c80d9f"
+  "revision": "fdd3c0232efb1fc303d1e5287ea72719bb3419f182f84cea3469d6646d7d9c4e"
 }

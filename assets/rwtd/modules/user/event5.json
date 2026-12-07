@@ -6,13 +6,13 @@
     ],
     "last_edit_resolution": [
       1080,
-      2400
+      2340
     ]
   },
   "schema_version": 1,
   "id": "event5",
   "name": "雪嶺孤城刷取",
-  "version": 3,
+  "version": 4,
   "steps": [
     {
       "verification_policy": "manual",
@@ -77,6 +77,22 @@
       "repeat_count": 1,
       "x": 547,
       "y": 1722
+    },
+    {
+      "verification_policy": "manual",
+      "retry_policy": "never",
+      "timeout_seconds": 5,
+      "name": "LongPressTest",
+      "step_id": "3",
+      "threshold": 0.9,
+      "post_wait_seconds": 0,
+      "delay_seconds": 0,
+      "recognize_before": false,
+      "allow_unconfirmed_target": true,
+      "x": 644,
+      "y": 1364,
+      "duration_ms": 50,
+      "repeat_count": 1
     }
   ],
   "global_roi": [
@@ -84,5 +100,6 @@
     1630,
     454,
     186
-  ]
+  ],
+  "revision": "8a9c4ea813dccfaeaeff239ba84398042bcc499b403b0139950893ad3223e659"
 }

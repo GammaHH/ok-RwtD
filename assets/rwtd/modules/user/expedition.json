@@ -15,7 +15,7 @@
   "schema_version": 1,
   "id": "expedition",
   "name": "自動遠征",
-  "version": 41,
+  "version": 42,
   "steps": [
     {
       "verification_policy": "manual",
@@ -28,8 +28,8 @@
       "delay_seconds": 0,
       "recognize_before": false,
       "allow_unconfirmed_target": true,
-      "x": 282,
-      "y": 2159,
+      "x": 264,
+      "y": 2144,
       "duration_ms": 50,
       "repeat_count": 1
     },
@@ -249,5 +249,6 @@
     610,
     1080,
     1580
-  ]
+  ],
+  "revision": "22faf324cf0bc35e0325b29ff3d18f9c107c59040a7834d5088a1e687af3e5f0"
 }

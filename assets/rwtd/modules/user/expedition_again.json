@@ -15,7 +15,7 @@
   "schema_version": 1,
   "id": "expedition_again",
   "name": "再次遠征",
-  "version": 71,
+  "version": 82,
   "steps": [
     {
       "verification_policy": "manual",
@@ -265,13 +265,13 @@
       "delay_seconds": 0,
       "recognize_before": false,
       "allow_unconfirmed_target": true,
-      "x": 252,
-      "y": 1644,
-      "duration_ms": 50,
-      "end_x": 696,
-      "end_y": 1400,
-      "mid_x": 252,
-      "mid_y": 1400
+      "x": 249,
+      "y": 1902,
+      "duration_ms": 800,
+      "end_x": 752,
+      "end_y": 259,
+      "mid_x": 261,
+      "mid_y": 251
     },
     {
       "verification_policy": "manual",
@@ -287,7 +287,7 @@
       "duration_ms": 50,
       "repeat_count": 1,
       "unknown_no_retry": true,
-      "target_policy": "first_top_to_bottom",
+      "target_policy": "first_bottom_to_top",
       "roi_tag": "gem",
       "target_conditions": {
         "evaluation": "left_to_right",
@@ -306,18 +306,18 @@
             "offset_x": 80,
             "offset_y": -50,
             "check_height": 150,
-            "check_kind": "percent",
-            "check_op": "lt",
-            "check_value": 100,
+            "check_kind": "coco",
+            "check_width": 170,
+            "check_feature": "no_gem",
+            "match": "disappeared",
             "b_filters": [
               {
                 "join": "AND",
-                "check_kind": "coco",
-                "check_feature": "no_gem",
-                "match": "disappeared"
+                "check_kind": "percent",
+                "check_op": "lt",
+                "check_value": 100
               }
-            ],
-            "check_width": 170
+            ]
           }
         ]
       }
@@ -414,5 +414,6 @@
     582,
     1080,
     1487
-  ]
+  ],
+  "revision": "a96f2e6661740152f09f94f213146187e8ee2c3a9720dbd44bc3a5290505782b"
 }

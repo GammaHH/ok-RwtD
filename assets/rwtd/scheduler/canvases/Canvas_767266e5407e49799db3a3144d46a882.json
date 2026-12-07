@@ -113,31 +113,6 @@
       "module": "ChestCollection"
     },
     {
-      "id": "Node23",
-      "kind": "start",
-      "name": "廣告",
-      "entry_guard": {
-        "operator": "and",
-        "conditions": [
-          {
-            "kind": "time",
-            "mode": "cooldown",
-            "seconds": 1700
-          },
-          {
-            "kind": "coco",
-            "feature": "reward",
-            "threshold": 0.9,
-            "match": "detected"
-          }
-        ]
-      },
-      "task_type": "TriggerTask",
-      "trigger_interval": 60,
-      "enabled": true,
-      "preempt_operations": false
-    },
-    {
       "id": "Node24",
       "kind": "end",
       "name": "結束"
@@ -975,6 +950,43 @@
       "id": "Node88",
       "kind": "end",
       "name": "結束"
+    },
+    {
+      "id": "Node23",
+      "kind": "start",
+      "name": "廣告",
+      "entry_guard": {
+        "operator": "or",
+        "conditions": [
+          {
+            "kind": "time",
+            "mode": "cooldown",
+            "seconds": 1700
+          },
+          {
+            "kind": "coco",
+            "feature": "reward",
+            "threshold": 0.9,
+            "match": "detected"
+          },
+          {
+            "kind": "coco",
+            "feature": "reward_raw",
+            "threshold": 0.8,
+            "match": "detected",
+            "roi": [
+              848,
+              2215,
+              89,
+              79
+            ]
+          }
+        ]
+      },
+      "task_type": "TriggerTask",
+      "trigger_interval": 60,
+      "enabled": true,
+      "preempt_operations": false
     }
   ],
   "edges": [
@@ -995,12 +1007,6 @@
       "source": "Node17",
       "port": "NEXT",
       "target": "Node16"
-    },
-    {
-      "id": "E22",
-      "source": "Node23",
-      "port": "NEXT",
-      "target": "Node25"
     },
     {
       "id": "E23",
@@ -1523,6 +1529,12 @@
       "source": "Node60",
       "port": "YES",
       "target": "Node88"
+    },
+    {
+      "id": "E22",
+      "source": "Node23",
+      "port": "NEXT",
+      "target": "Node25"
     }
   ],
   "settings": {
@@ -1604,10 +1616,6 @@
       "Node17": {
         "x": 3176.4324139439846,
         "y": 2129.993437512042
-      },
-      "Node23": {
-        "x": 1443.1835960873054,
-        "y": 2616.6518657622432
       },
       "Node24": {
         "x": 1424.2040450432241,
@@ -1912,13 +1920,17 @@
       "Node88": {
         "x": 845.7896983055206,
         "y": 1457.5703393269011
+      },
+      "Node23": {
+        "x": 1428.5754984087146,
+        "y": 2611.443534582384
       }
     },
     "viewport": {
-      "x": 199.31051552881706,
-      "y": -714.7911521562673,
-      "zoom": 0.41052649458456614
+      "x": -662.6455701095717,
+      "y": -1605.3247512250477,
+      "zoom": 0.727272727272729
     }
   },
-  "revision": "f768d31166a1416bb4d45ecdaacdfea6cebbd3a8dbbd5f8c87f04206d9fb19c2"
+  "revision": "aab08b019cec886131d7cca3a280c1131d0e504c39cbc9f1a4cc1acb1b556ca6"
 }

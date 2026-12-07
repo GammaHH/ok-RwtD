@@ -1,8 +1,18 @@
 {
+  "coordinate_metadata": {
+    "stored_resolution": [
+      1080,
+      2400
+    ],
+    "last_edit_resolution": [
+      1080,
+      2340
+    ]
+  },
   "schema_version": 1,
   "id": "signup2",
   "name": "愛莉簽到",
-  "version": 5,
+  "version": 6,
   "steps": [
     {
       "verification_policy": "manual",
@@ -25,6 +35,35 @@
       "retry_policy": "never",
       "timeout_seconds": 5,
       "name": "LongPressTest",
+      "step_id": "3",
+      "threshold": 0.9,
+      "post_wait_seconds": 0,
+      "delay_seconds": 0,
+      "recognize_before": true,
+      "allow_unconfirmed_target": false,
+      "target_policy": "single",
+      "target_conditions": {
+        "evaluation": "left_to_right",
+        "position_policy": "source",
+        "position_source": 0,
+        "clauses": [
+          {
+            "type": "ocr",
+            "threshold": 0.9,
+            "text": "補給",
+            "match": "contains"
+          }
+        ]
+      },
+      "duration_ms": 50,
+      "repeat_count": 1,
+      "unknown_no_retry": true
+    },
+    {
+      "verification_policy": "manual",
+      "retry_policy": "never",
+      "timeout_seconds": 5,
+      "name": "LongPressTest",
       "step_id": "2",
       "threshold": 0.9,
       "post_wait_seconds": 0,
@@ -37,5 +76,11 @@
       "repeat_count": 5
     }
   ],
-  "revision": "e70bc646dee653df59d99fec8be2c231d8be56de8944afbb916c2c3e258eb94a"
+  "global_roi": [
+    547,
+    1444,
+    518,
+    503
+  ],
+  "revision": "f53141107d68c2e9150ffb96495cd231928daa24e5558cf449379efac1ff9bc7"
 }

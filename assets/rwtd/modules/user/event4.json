@@ -6,7 +6,7 @@
     ],
     "last_edit_resolution": [
       1080,
-      2340
+      2400
     ]
   },
   "schema_version": 1,
@@ -100,5 +100,6 @@
     1630,
     454,
     186
-  ]
+  ],
+  "revision": "8b7e83eb20dfdc54095304c42e3c380ff72ffe87d7a799e8ae58fbd1fed5b17f"
 }
